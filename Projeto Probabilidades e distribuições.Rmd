@@ -1,0 +1,200 @@
+---
+title: "Probabilidades e distribuições - Respiração"
+author: "Nicolas Pereira de Mello Andrade"
+output: html_document
+---
+
+## Introdução
+
+Este projeto aborda um problema de probabilidade envolvendo moléculas de ar e o conceito de mistura na atmosfera terrestre. A questão propõe estimar a quantidade de moléculas que você respira hoje e que já passaram pelos pulmões de Napoleão Bonaparte, considerando a distribuição uniforme das moléculas na atmosfera.
+
+### Informações fornecidas:
+
+- O ar que você respira contém \(2{,}5 \times 10^{22}\) moléculas por litro.
+- Você inspira meio litro de ar por vez.
+- As moléculas de ar exaladas por Napoleão já se espalharam uniformemente por toda a atmosfera.
+- Napoleão inspirou \(5{,}5 \times 10^7\) vezes durante sua vida. Supõe-se que nenhuma molécula entrou mais de uma vez em seus pulmões.
+- A atmosfera da Terra contém \(4 \times 10^{21}\) litros de ar.
+
+### Objetivo:
+
+A partir dessas informações, definiremos uma variável aleatória \(X\), que representa o número de moléculas de ar, no meio litro que você vai inspirar na próxima respiração, que já estiveram nos pulmões de Napoleão.
+
+
+## Questão 1: Qual a distribuição de probabilidade de \(X\)?
+
+### Definição da variável aleatória \(X\)
+
+Seja \(X\) a variável aleatória que representa o número de moléculas de ar, no meio litro que você vai inspirar, que já estiveram nos pulmões de Napoleão.
+
+Cada molécula presente no meio litro de ar que você respira tem uma probabilidade \(p\) de já ter passado pelos pulmões de Napoleão. Como estamos lidando com um número extremamente grande de moléculas e cada uma delas pode ser considerada um "ensaio de Bernoulli" (teve ou não teve contato com Napoleão), a variável \(X\) segue uma distribuição binomial.
+
+### Passo a passo:
+
+#### 1. Número de moléculas (n)
+
+Você respira meio litro de ar, e o ar contém \(2{,}5 \times 10^{22}\) moléculas por litro.  
+Portanto, o número total de moléculas em meio litro é:
+
+\[
+n = \frac{1}{2} \cdot 2{,}5 \times 10^{22} = 1{,}25 \times 10^{22}
+\]
+
+#### 2. Probabilidade \(p\) de uma molécula ter passado pelos pulmões de Napoleão
+
+Napoleão respirou \(5{,}5 \times 10^7\) vezes e cada vez ele inalou 0,5 L de ar, o que representa:
+
+\[
+\text{Volume total exalado} = 0{,}5 \times 5{,}5 \times 10^7 = 2{,}75 \times 10^7 \text{ litros}
+\]
+
+Como cada litro tem \(2{,}5 \times 10^{22}\) moléculas, o total de moléculas que passaram pelos pulmões de Napoleão é:
+
+\[
+N_{\text{Napoleão}} = 2{,}75 \times 10^7 \cdot 2{,}5 \times 10^{22} = 6{,}875 \times 10^{29}
+\]
+
+A atmosfera da Terra contém \(4 \times 10^{21}\) litros de ar, logo o total de moléculas na atmosfera é:
+
+\[
+N_{\text{atmosfera}} = 4 \times 10^{21} \cdot 2{,}5 \times 10^{22} = 1 \times 10^{44}
+\]
+
+A probabilidade de uma molécula que você respira ter passado pelos pulmões de Napoleão é:
+
+\[
+p = \frac{N_{\text{Napoleão}}}{N_{\text{atmosfera}}} = \frac{6{,}875 \times 10^{29}}{1 \times 10^{44}} = 6{,}875 \times 10^{-15}
+\]
+
+#### 3. Conclusão
+
+A variável \(X\), número de moléculas inspiradas que já estiveram nos pulmões de Napoleão, segue a distribuição:
+
+\[
+X \sim \text{Binomial}(n = 1{,}25 \times 10^{22},\ p = 6{,}875 \times 10^{-15})
+\]
+
+Ou seja, \(X\) é binomial com número muito grande de ensaios e probabilidade extremamente pequena — o que também sugere que ela pode ser aproximada por uma distribuição de Poisson para simplificação nos próximos cálculos (questões 2 e 3), com:
+
+\[
+\lambda = n \cdot p
+\]
+
+Essa aproximação será útil para as próximas questões.
+
+## Questão 2: Qual a probabilidade \(P(X > 1{.}000{.}000)\)?
+
+### Relembrando
+
+Da questão anterior, temos que:
+
+- \(X \sim \text{Binomial}(n = 1{,}25 \times 10^{22},\ p = 6{,}875 \times 10^{-15})\)
+
+Como \(n\) é grande e \(p\) é pequeno, podemos aplicar a aproximação de Poisson:
+
+\[
+X \sim \text{Poisson}(\lambda),\quad \lambda = n \cdot p
+\]
+
+### Cálculo de \(\lambda\)
+
+\[
+\lambda = (1{,}25 \times 10^{22}) \cdot (6{,}875 \times 10^{-15}) = 8{,}59375 \times 10^7
+\]
+
+Ou seja:
+
+\[
+X \sim \text{Poisson}(8{,}59375 \times 10^7)
+\]
+
+## Cálculo da probabilidade
+
+Queremos calcular:
+
+$$
+P(X > 1.000.000) = 1 - P(X \leq 1.000.000)
+$$
+
+Sabemos que $\lambda \approx 85.937.500$ é muito maior que 1.000.000.  
+Isso significa que estamos procurando a probabilidade de um valor muito abaixo da média, o que é praticamente 1 (ou seja, certeza).
+
+
+## Questão 3 - Valor Esperado de \( X \)
+
+Sabemos que a variável aleatória \( X \) segue uma distribuição de Poisson com parâmetro \( \lambda \), e que para essa distribuição:
+
+\[
+\mathbb{E}(X) = \lambda
+\]
+
+Conforme os cálculos anteriores:
+
+\[
+\lambda \approx 85.937.500
+\]
+
+Interpretação:
+O valor esperado de \( X \) é aproximadamente 85.937.500. Isso significa que, em média, cada vez que você respira (meio litro de ar), você inala cerca de 85 milhões de moléculas que já passaram pelos pulmões de Napoleão.
+
+
+## Doença Rara: dois testes positivos
+
+### Enunciado
+
+Sabemos que:
+- Após um primeiro teste positivo, a probabilidade de estar doente é:
+
+$$
+P(D \mid +) = 0{,}00497
+$$
+
+Agora a pessoa refez o exame e o segundo teste também deu positivo.
+
+---
+
+### Objetivo
+
+Calcular a probabilidade de estar doente dado dois testes positivos consecutivos:
+
+$$
+P(D \mid ++) = ?
+$$
+
+---
+
+### Aplicando o Teorema de Bayes
+
+Queremos calcular:
+
+$$
+P(D \mid ++) = \frac{P(+ \mid D) \cdot P(D)}{P(+ \mid D) \cdot P(D) + P(+ \mid \neg D) \cdot P(\neg D)}
+$$
+
+Substituindo os valores:
+- \( P(D) = 0{,}00497 \)
+- \( P(\neg D) = 1 - 0{,}00497 = 0{,}99503 \)
+- \( P(+ \mid D) = 0{,}999 \)
+- \( P(+ \mid \neg D) = 0{,}01 \)
+
+---
+
+### Cálculo com o R
+
+```{r}
+# Probabilidades fornecidas
+p_doente <- 0.00497
+p_saudavel <- 1 - p_doente
+p_positivo_dado_doente <- 0.999
+p_positivo_dado_saudavel <- 0.01
+
+# Numerador e denominador da fórmula de Bayes
+numerador <- p_positivo_dado_doente * p_doente
+denominador <- (p_positivo_dado_doente * p_doente) + (p_positivo_dado_saudavel * p_saudavel)
+
+# Resultado final
+prob_doente_dado_dois_positivos <- numerador / denominador
+round(prob_doente_dado_dois_positivos, 4)
+
+
+
